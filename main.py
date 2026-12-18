@@ -3,9 +3,9 @@
 import os
 
 LINE = (
-    "Family group chat, 2 AM, fourth opening: Dad's labeled leftovers "
-    "are gone, he is holding the empty container, and he just whispered, "
-    '"do not tell Mom."'
+    "Family group chat, 2 AM, fourth opening: he asked my touchscreen "
+    'for recipes, typed "sad," and got offended when I suggested '
+    "the pickle jar."
 )
 
 
@@ -21,9 +21,13 @@ def validate(line: str) -> str:
         raise ValueError("line must not contain links")
     # Premise guard: the 2 AM fourth opening reported to the group chat
     # must stay explicit, or the line stops answering the bounty.
+    # The re-entry scene also needs the fridge's own voice ("my"/"I")
+    # and a specific physical object, per the R1 competitor intel.
     for beat in ("group chat", "2 AM", "fourth opening"):
         if beat not in line:
             raise ValueError(f"line is missing premise beat: {beat}")
+    if " my " not in line or " I " not in line:
+        raise ValueError("line is missing the fridge's first-person voice")
     line.encode("utf-8")  # raises if not encodable
     return line
 
